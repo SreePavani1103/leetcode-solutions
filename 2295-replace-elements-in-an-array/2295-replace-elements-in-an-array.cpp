@@ -12,7 +12,7 @@ public:
             int nnew=p[1];
             int id=m[old];
              nums[id]=nnew;
-             m.erase(old);
+            // m.erase(old);
              m[nnew]=id;
         }
         return nums;
