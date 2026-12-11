@@ -1,21 +1,23 @@
 class Solution {
 public:
     int maxCount(vector<int>& banned, int n, int maxSum) {
-        set<int>s;
+        bitset<10001>s;
         for(int i:banned)
         {
-            if(i<=n && i<=maxSum)
+            if(i<=10000)
             {
-                s.insert(i);
+                s.set(i);
             }
         }
         long long sum=0;
         long long c=0;
         for(int i=1;i<=n;i++)
         {
-            if(s.find(i)==s.end())
+            if(s.test(i))
             {
-                if(sum+i>maxSum)
+               continue;
+            }
+             if(sum+i>maxSum)
                 {
                     break;
                 }
@@ -24,7 +26,6 @@ public:
                     sum+=i;
                     c++;
                 }
-            }
         }
         return c;
     }
